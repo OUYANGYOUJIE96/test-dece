@@ -27,6 +27,11 @@ jobs:
       - name: List available Xcode versions
         run: ls /Applications/ | grep Xcode
 
+      - name: Show Xcode SDKs and version
+        run: |
+          xcodebuild -version
+          xcodebuild -showsdks
+
       - name: Select available Xcode
         run: |
           if [ -d "/Applications/Xcode_16.0.app" ]; then
@@ -42,7 +47,10 @@ jobs:
         uses: subosito/flutter-action@v2
         with:
           channel: 'stable'
-          flutter-version: '3.44.3'
+          flutter-version: 'any'
+
+      - name: Show Flutter version
+        run: flutter --version
 
       - name: Disable Swift Package Manager (use CocoaPods)
         run: flutter config --no-enable-swift-package-manager

@@ -74,6 +74,8 @@ import 'src/settings/settings_controller.dart';
 import 'src/settings/settings_service.dart';
 import 'src/services/serial/serial_service.dart';
 
+import 'package:firebase_core/firebase_core.dart';
+import 'firebase_options.dart';
 import 'package:reaprime/src/services/telemetry/telemetry_service.dart';
 import 'package:reaprime/src/services/telemetry/boot_timing.dart';
 import 'package:reaprime/src/services/telemetry/log_buffer.dart';
@@ -197,7 +199,18 @@ void main(List<String> args) async {
     "version: ${BuildInfo.version}, platform: ${Platform.operatingSystem}",
   );
 
-  // Firebase initialization skipped for build compatibility
+  // Initialize Firebase on supported platforms (not Linux/Windows, not debug, not simulate)
+  final isDebugOrSimulate =
+      kDebugMode || const String.fromEnvironment("simulate").isNotEmpty;
+  if (!Platform.isLinux && !Platform.isWindows && !isDebugOrSimulate) {
+    try {
+      await Firebase.initializeApp(
+        options: DefaultFirebaseOptions.currentPlatform,
+      );
+    } catch (e, st) {
+      log.warning('Firebase initialization failed', e, st);
+    }
+  }
   BootTiming.mark('firebase_done');
 
   // Create log buffer, error report throttle, and telemetry service
