@@ -24,8 +24,12 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Select latest Xcode
-        run: xcodes select 26.3
+      - name: Install xcodes CLI tool
+        run: |
+          if ! command -v xcodes &> /dev/null; then
+            brew install xcodes
+          fi
+          xcodes select 26.3
 
       - name: Set up Flutter
         uses: subosito/flutter-action@v2
@@ -61,8 +65,9 @@ jobs:
           npm ci
           npm run build
 
-      - name: Install CocoaPods dependencies
+      - name: Install CocoaPods
         run: |
+          sudo gem install cocoapods
           cd ios
           pod install
           cd ..
@@ -78,7 +83,6 @@ jobs:
       - name: Create IPA from archive
         run: |
           ARCHIVE_PATH="build/ios/archive/Runner.xcarchive"
-          IPA_PATH="build/ios/ipa/Runner.ipa"
           
           mkdir -p build/ios/ipa
           
@@ -96,6 +100,8 @@ jobs:
     <string>automatic</string>
     <key>destination</key>
     <string>export</string>
+    <key>compileBitcode</key>
+    <false/>
 </dict>
 </plist>
 EOF
