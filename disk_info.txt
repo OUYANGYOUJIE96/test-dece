@@ -1,0 +1,72 @@
+Disk space check: 
+ 驱动器 D 中的卷是 Data
+ 卷的序列号是 14CC-089F
+
+ D:\ 的目录
+
+2026/05/07  15:10    <DIR>          android
+2026/02/10  17:32    <DIR>          app
+2026/05/21  15:16    <DIR>          app安卓证书
+2026/04/07  18:42    <DIR>          AweSun
+2026/01/04  13:09    <DIR>          BaiduNetdisk
+2026/01/04  13:10    <DIR>          BaiduNetdiskDownload
+2025/08/28  17:06    <DIR>          Bandizip
+2026/06/09  14:09    <DIR>          cad
+2025/04/03  12:28    <DIR>          changdao
+2025/08/28  15:34    <DIR>          Clash
+2025/10/13  09:34    <DIR>          CodeBlocks
+2026/02/05  19:00    <DIR>          CodeBuddy CN
+2026/06/26  11:44    <DIR>          dec
+2025/04/09  18:15    <DIR>          DingDing
+2024/08/08  13:36    <DIR>          Drivers
+2024/12/05  11:19    <DIR>          drvmaster
+2026/06/01  15:34            12,288 DumpStack.log
+2025/06/19  14:36           162,177 ECS02 IOT 设备预留接口需求.xmind
+2026/06/29  14:26    <DIR>          flutter
+2026/07/01  14:53    <DIR>          Gradle
+2026/03/18  12:30    <DIR>          i4Tools9
+2025/11/27  09:50    <DIR>          JL
+2025/08/11  15:23    <DIR>          lceda-data
+2024/09/01  18:14    <DIR>          LenovoSoftstore
+2025/12/15  10:30    <DIR>          LeStoreDownload
+2025/12/03  15:35    <DIR>          mantabrew app
+2025/12/24  19:09    <DIR>          mb_miniprogram
+2026/04/10  12:13    <DIR>          mb_miniprogram-1
+2026/04/21  11:13    <DIR>          mb_miniprogram-1 - 副本
+2026/02/06  16:17         6,117,361 mb_miniprogram-1.zip
+2026/06/17  12:08    <DIR>          move
+2025/04/16  15:12    <DIR>          PCCast
+2024/09/01  18:16    <DIR>          Program Files
+2026/06/30  14:39    <DIR>          Pub
+2026/01/21  14:33    <DIR>          qBittorrent
+2025/06/16  18:03    <DIR>          QQ
+2025/06/16  17:54    <DIR>          QQMusicCache
+2026/06/30  11:14    <DIR>          reaprime-0.7.9
+2026/07/01  15:44    <DIR>          reaprime-1
+2025/04/09  18:02    <DIR>          RP
+2025/08/28  09:48    <DIR>          Steam++
+2025/12/17  13:11    <DIR>          test app
+2026/06/30  15:38    <DIR>          tools
+2026/06/26  14:48    <DIR>          Trae
+2026/06/29  15:50    <DIR>          Trae CN
+2026/06/25  14:34    <DIR>          TRAE SOLO CN
+2025/09/01  11:54    <DIR>          tx
+2025/12/18  14:34    <DIR>          wcapp
+2026/06/02  13:14    <DIR>          weighmaster-2
+2025/08/26  17:49    <DIR>          产品交接文件夹
+2025/03/28  15:07    <DIR>          以往资料
+2025/08/26  17:38    <DIR>          原型源文件
+2025/07/11  14:58    <DIR>          启屹软件升级工具
+2025/03/28  14:02    <DIR>          固件升级
+2025/03/28  14:02           581,581 固件升级.zip
+2025/12/18  10:52    <DIR>          微信web开发者工具
+2026/05/28  14:45    <DIR>          新建文件夹
+2026/05/22  16:48    <DIR>          汉码
+2026/06/24  16:21    <DIR>          电脑管家迁移文件
+2026/06/26  10:17    <DIR>          腾讯应用宝文件管理
+2026/01/30  13:29    <DIR>          迅雷下载
+               4 个文件      6,873,407 字节
+              57 个目录 201,798,889,472 可用字节
+ 
+Free space: 
+错误 5: 拒绝访问。

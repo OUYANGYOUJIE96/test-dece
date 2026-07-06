@@ -1,0 +1,11 @@
+﻿flutter.bat : Could not find an option named "--no-daemon".
+所在位置 行:1 字符: 5
++ & { & "D:\flutter\bin\flutter.bat" build apk --release --no-daemon 2> ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Could not find ... "--no-daemon". 
+   :String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+
+Run 'flutter -h' (or 'flutter <command> -h') for available flutter commands and
+ options.

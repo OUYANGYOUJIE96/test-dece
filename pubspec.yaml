@@ -1,3 +1,10 @@
+# hooks:
+#   user_defines:
+#     sqlite3:
+#       source: test-sqlite3
+#       directory: sqlite3_binaries/
+
+
 name: reaprime
 description: "Decent - Gateway for Decent Espresso Machines"
 

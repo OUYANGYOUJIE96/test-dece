@@ -1,0 +1,113 @@
+name: Build iOS App
+
+on:
+  workflow_dispatch:
+    inputs:
+      build_mode:
+        description: 'Build Mode'
+        required: true
+        default: 'release'
+        type: choice
+        options:
+          - release
+          - debug
+
+env:
+  GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+jobs:
+  build-ios:
+    runs-on: macos-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      - name: Select latest Xcode
+        run: xcodes select 26.3
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: 'stable'
+          flutter-version: '3.44.2'
+
+      - name: Disable Swift Package Manager (use CocoaPods)
+        run: flutter config --no-enable-swift-package-manager
+
+      - name: Install FlutterFire CLI
+        run: dart pub global activate flutterfire_cli
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Cache Flutter & CocoaPods
+        uses: actions/cache@v5
+        with:
+          path: |
+            ~/.pub-cache
+            ios/Pods
+          key: ${{ runner.os }}-ios-flutter-${{ hashFiles('**/pubspec.yaml', '**/Podfile.lock') }}
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+
+      - name: Build DYE2 plugin
+        run: |
+          cd packages/dye2-plugin
+          npm ci
+          npm run build
+
+      - name: Install CocoaPods dependencies
+        run: |
+          cd ios
+          pod install
+          cd ..
+
+      - name: Build iOS app
+        run: |
+          if [ "${{ inputs.build_mode }}" = "release" ]; then
+            flutter build ios --release --no-codesign
+          else
+            flutter build ios --debug --no-codesign
+          fi
+
+      - name: Create IPA from archive
+        run: |
+          ARCHIVE_PATH="build/ios/archive/Runner.xcarchive"
+          IPA_PATH="build/ios/ipa/Runner.ipa"
+          
+          mkdir -p build/ios/ipa
+          
+          xcodebuild -archivePath "$ARCHIVE_PATH" \
+            -exportArchive \
+            -exportPath "build/ios/ipa" \
+            -exportOptionsPlist /dev/stdin <<EOF
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>method</key>
+    <string>development</string>
+    <key>signingStyle</key>
+    <string>automatic</string>
+    <key>destination</key>
+    <string>export</string>
+</dict>
+</plist>
+EOF
+
+      - name: Upload IPA artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: ios-ipa-${{ inputs.build_mode }}
+          path: build/ios/ipa/*.ipa
+
+      - name: Upload xcarchive artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: ios-xcarchive-${{ inputs.build_mode }}
+          path: build/ios/archive/*.xcarchive
