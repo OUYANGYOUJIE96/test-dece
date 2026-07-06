@@ -44,9 +44,6 @@ post_install do |installer|
       config.build_settings['OTHER_CFLAGS'] << ' -Wno-unknown-selector'
       
       config.build_settings['SWIFT_VERSION'] = '5.9'
-      
-      config.build_settings['OTHER_SWIFT_FLAGS'] ||= '$(inherited)'
-      config.build_settings['OTHER_SWIFT_FLAGS'] << ' -Xfrontend -swift-version=5.9'
     end
   end
 end

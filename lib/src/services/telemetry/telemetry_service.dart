@@ -1,6 +1,5 @@
 import 'dart:io';
 import 'package:flutter/foundation.dart';
-import 'package:reaprime/src/services/telemetry/firebase_crashlytics_telemetry_service.dart';
 import 'package:reaprime/src/services/telemetry/noop_telemetry_service.dart';
 import 'package:reaprime/src/services/telemetry/log_buffer.dart';
 
@@ -61,18 +60,8 @@ abstract class TelemetryService {
   ///
   /// [logBuffer] - Rolling log buffer for attaching context to error reports
   ///
-  /// Returns [FirebaseCrashlyticsTelemetryService] on Android, iOS, and macOS.
-  /// Returns [NoOpTelemetryService] on Linux/Windows, or when in debug mode or simulation mode.
+  /// Returns [NoOpTelemetryService] on all platforms for build compatibility.
   static TelemetryService create({required LogBuffer logBuffer}) {
-    // Check if telemetry should be disabled
-    final isDebugMode = kDebugMode;
-    final isSimulateMode = const String.fromEnvironment('simulate') == '1';
-    final isLinuxOrWindows = Platform.isLinux || Platform.isWindows;
-
-    if (isDebugMode || isSimulateMode || isLinuxOrWindows) {
-      return NoOpTelemetryService();
-    }
-
-    return FirebaseCrashlyticsTelemetryService(logBuffer);
+    return NoOpTelemetryService();
   }
 }
