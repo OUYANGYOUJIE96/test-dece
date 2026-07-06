@@ -6,7 +6,7 @@ on:
       build_mode:
         description: 'Build Mode'
         required: true
-        default: 'release'
+        default: 'debug'
         type: choice
         options:
           - release
@@ -24,12 +24,10 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Install xcodes CLI tool
+      - name: Use system Xcode
         run: |
-          if ! command -v xcodes &> /dev/null; then
-            brew install xcodes
-          fi
-          xcodes select 26.3
+          xcodebuild -version
+          xcrun xctrace list devices 2>/dev/null || true
 
       - name: Set up Flutter
         uses: subosito/flutter-action@v2
@@ -39,9 +37,6 @@ jobs:
 
       - name: Disable Swift Package Manager (use CocoaPods)
         run: flutter config --no-enable-swift-package-manager
-
-      - name: Install FlutterFire CLI
-        run: dart pub global activate flutterfire_cli
 
       - name: Install dependencies
         run: flutter pub get
@@ -65,14 +60,13 @@ jobs:
           npm ci
           npm run build
 
-      - name: Install CocoaPods
+      - name: Install CocoaPods dependencies
         run: |
-          sudo gem install cocoapods
           cd ios
           pod install
           cd ..
 
-      - name: Build iOS app
+      - name: Build iOS app (no codesign)
         run: |
           if [ "${{ inputs.build_mode }}" = "release" ]; then
             flutter build ios --release --no-codesign
@@ -80,40 +74,8 @@ jobs:
             flutter build ios --debug --no-codesign
           fi
 
-      - name: Create IPA from archive
-        run: |
-          ARCHIVE_PATH="build/ios/archive/Runner.xcarchive"
-          
-          mkdir -p build/ios/ipa
-          
-          xcodebuild -archivePath "$ARCHIVE_PATH" \
-            -exportArchive \
-            -exportPath "build/ios/ipa" \
-            -exportOptionsPlist /dev/stdin <<EOF
-<?xml version="1.0" encoding="UTF-8"?>
-<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
-<plist version="1.0">
-<dict>
-    <key>method</key>
-    <string>development</string>
-    <key>signingStyle</key>
-    <string>automatic</string>
-    <key>destination</key>
-    <string>export</string>
-    <key>compileBitcode</key>
-    <false/>
-</dict>
-</plist>
-EOF
-
-      - name: Upload IPA artifact
+      - name: Upload build artifact
         uses: actions/upload-artifact@v7
         with:
-          name: ios-ipa-${{ inputs.build_mode }}
-          path: build/ios/ipa/*.ipa
-
-      - name: Upload xcarchive artifact
-        uses: actions/upload-artifact@v7
-        with:
-          name: ios-xcarchive-${{ inputs.build_mode }}
-          path: build/ios/archive/*.xcarchive
+          name: ios-build-${{ inputs.build_mode }}
+          path: build/ios/
