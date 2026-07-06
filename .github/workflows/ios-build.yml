@@ -78,12 +78,12 @@ jobs:
           pod install
           cd ..
 
-      - name: Build iOS app (no codesign)
+      - name: Build iOS app (no codesign, for simulator)
         run: |
           if [ "${{ inputs.build_mode }}" = "release" ]; then
-            flutter build ios --release --no-codesign
+            flutter build ios --release --no-codesign --simulator
           else
-            flutter build ios --debug --no-codesign
+            flutter build ios --debug --no-codesign --simulator
           fi
 
       - name: Upload build artifact
