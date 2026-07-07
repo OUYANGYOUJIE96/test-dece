@@ -17,6 +17,7 @@ import 'package:reaprime/src/models/device/impl/hiroia/hiroia_scale.dart';
 import 'package:reaprime/src/models/device/impl/skale/skale2_scale.dart';
 import 'package:reaprime/src/models/device/impl/smartchef/smartchef_scale.dart';
 import 'package:reaprime/src/models/device/impl/varia/varia_aku_scale.dart';
+import 'package:reaprime/src/models/device/impl/weighmaster/weighmaster_scale.dart';
 import 'package:reaprime/src/models/device/device.dart';
 import 'package:reaprime/src/models/device/transport/ble_transport.dart';
 import 'package:reaprime/src/services/device_matcher.dart';
@@ -276,6 +277,15 @@ void main() {
       );
 
       expect(device, isA<SmartChefScale>());
+    });
+
+    test('WeighMaster matches', () async {
+      final device = await DeviceMatcher.match(
+        transport: mockTransport,
+        advertisedName: 'WeighMaster Scale Pro',
+      );
+
+      expect(device, isA<WeighMasterScale>());
     });
 
     test('Varia matches', () async {

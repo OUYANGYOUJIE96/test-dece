@@ -15,6 +15,7 @@ import 'package:reaprime/src/models/device/impl/hiroia/hiroia_scale.dart';
 import 'package:reaprime/src/models/device/impl/skale/skale2_scale.dart';
 import 'package:reaprime/src/models/device/impl/smartchef/smartchef_scale.dart';
 import 'package:reaprime/src/models/device/impl/varia/varia_aku_scale.dart';
+import 'package:reaprime/src/models/device/impl/weighmaster/weighmaster_scale.dart';
 import 'package:reaprime/src/models/device/transport/ble_transport.dart';
 
 class DeviceMatcher {
@@ -32,6 +33,7 @@ class DeviceMatcher {
       BookooScale.serviceIdentifier.long,
       EurekaScale.serviceIdentifier.long,
       SmartChefScale.serviceIdentifier.long,
+      WeighMasterScale.serviceIdentifier.long,
       VariaAkuScale.serviceIdentifier.long,
       DifluidScale.serviceIdentifier.long,
       HiroiaScale.serviceIdentifier.long,
@@ -97,6 +99,9 @@ class DeviceMatcher {
 
     if (nameLower.contains('smartchef')) {
       return SmartChefScale(transport: transport);
+    }
+    if (name == 'WeighMaster' || name == 'WeighMaster Scale') {
+      return WeighMasterScale(transport: transport);
     }
     if (nameLower.contains('difluid') && nameLower.contains('r2')) {
       return DifluidR2Sensor(transport: transport);
